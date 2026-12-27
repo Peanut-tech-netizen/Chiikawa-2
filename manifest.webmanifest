@@ -1,0 +1,9 @@
+{
+  "name": "Chiikawa Diary",
+  "short_name": "Chiikawa Diary",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fff1f6",
+  "theme_color": "#ffe5ef",
+  "icons": []
+}
