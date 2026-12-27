@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffe5ef">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Chiikawa Diary ♡</title>
+<style>
+:root{--pink:#f5a9c8;--deep:#a9577b;--pale:#fff1f6;--blue:#dff2ff;--cream:#fffaf0;--ink:#81566b}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(180deg,#ffeaf2,#fff8fb);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:var(--ink)}
+.app{max-width:520px;margin:auto;min-height:100vh;padding:18px 15px 95px}
+header{display:flex;align-items:center;justify-content:space-between}
+h1{font-size:25px;margin:5px 0;color:var(--deep)} .tiny{font-size:12px;color:#b47a94}
+.hero{margin:16px 0;background:linear-gradient(145deg,#ffdce9,#e9f5ff);border:2px solid white;border-radius:26px;padding:20px;text-align:center;box-shadow:0 6px 18px #dca9bd44}
+.trio{font-size:48px;letter-spacing:5px;margin:4px 0}.room{font-size:13px;color:#9c6a83}
+.card{background:#fff;border:1px solid #f8d7e4;border-radius:22px;padding:16px;margin:13px 0;box-shadow:0 4px 12px #dca9bd22}
+h2{font-size:18px;margin:0 0 12px;color:var(--deep)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.meal{background:#fff5f9;border-radius:17px;padding:13px;min-height:83px}
+.meal b{display:block;margin:4px 0}.muted{font-size:12px;color:#b08098}
+button,.tab{border:0;border-radius:14px;padding:11px 14px;background:#f7bfd4;color:#75435c;font-weight:700;font-size:14px;cursor:pointer}
+button.secondary{background:#e8f4ff} button:disabled{opacity:.45}
+input,select,textarea{width:100%;border:1px solid #f0c9d9;border-radius:13px;padding:12px;font:inherit;color:var(--ink);background:#fffafd;margin:5px 0 12px}
+label{font-size:13px;font-weight:700;color:#9c6680}
+nav{position:fixed;bottom:0;left:0;right:0;max-width:520px;margin:auto;background:#fff9fc;border-top:1px solid #f5d5e2;display:grid;grid-template-columns:repeat(4,1fr);padding:9px 8px calc(9px + env(safe-area-inset-bottom));gap:5px}
+.tab{background:transparent;padding:9px 3px;font-size:12px}.tab.active{background:#ffe0ec}
+.entry{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #fae7ee}
+.entry:last-child{border:0}.entry small{display:block;color:#b08098}
+.empty{text-align:center;padding:15px;color:#b08098;font-size:13px}
+.hidden{display:none}.pill{display:inline-block;background:#eff8ff;padding:5px 9px;border-radius:20px;font-size:11px}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><h1>Chiikawa Diary ♡</h1><div class="tiny">a little diary for lovely days</div></div><span style="font-size:27px">🎀</span></header>
+<section class="hero"><div class="tiny" id="today"></div><div class="trio">🤍 🩵 💛</div><b>Welcome to your cozy corner!</b><div class="room">Chiikawa · Hachiware · Usagi</div></section>
+
+<section id="home">
+<div class="card"><h2>Today's little diary 🌷</h2><p class="muted">Every meal deserves care. Add what you enjoyed and keep a gentle food journal.</p><div class="grid">
+<div class="meal">🍓<b>Breakfast</b><span class="muted" id="count-Breakfast">0 entries</span></div>
+<div class="meal">🍱<b>Lunch</b><span class="muted" id="count-Lunch">0 entries</span></div>
+<div class="meal">🍰<b>Snack</b><span class="muted" id="count-Snack">0 entries</span></div>
+<div class="meal">🍙<b>Dinner</b><span class="muted" id="count-Dinner">0 entries</span></div>
+</div></div>
+<div class="card"><h2>Today's food memories ♡</h2><div id="todayEntries" class="empty">Your diary is waiting for its first little memory.</div></div>
+</section>
+
+<section id="record" class="hidden">
+<div class="card"><h2>Add to my diary 🍓</h2>
+<label for="meal">Meal</label><select id="meal"><option>Breakfast</option><option>Lunch</option><option>Snack</option><option>Dinner</option></select>
+<label for="food">What did you eat?</label><input id="food" maxlength="100" placeholder="e.g. toast, yogurt and berries">
+<label for="date">Date</label><input id="date" type="date">
+<button id="add">Add to my diary ♡</button>
+</div><div class="card"><h2>Recent entries 📔</h2><div id="allEntries" class="empty">No entries yet.</div></div>
+</section>
+
+<section id="calendar" class="hidden">
+<div class="card"><h2>My little calendar 📅</h2><label for="pickDate">Choose a day</label><input id="pickDate" type="date"><div id="dayEntries" class="empty">Choose a date to see your diary.</div></div>
+</section>
+
+<section id="notes" class="hidden">
+<div class="card"><h2>A little note to myself 🌼</h2><p class="muted">A space for kind thoughts, favorite meals, or happy moments.</p><textarea id="note" rows="5" maxlength="500" placeholder="Today I enjoyed..."></textarea><div class="muted" id="savedNote">Saved on this device ♡</div></div>
+<div class="card"><h2>Your little friends</h2><div class="trio">🤍 🩵 💛</div><p class="muted">A tiny trio to keep your diary company.</p></div>
+</section>
+</div>
+<nav>
+<button class="tab active" data-page="home">🏡<br>Home</button>
+<button class="tab" data-page="record">🍓<br>Record</button>
+<button class="tab" data-page="calendar">📅<br>Calendar</button>
+<button class="tab" data-page="notes">🌷<br>Notes</button>
+</nav>
+<script>
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toLocaleDateString('en-CA');
+$('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+$('date').value=today(); $('pickDate').value=today();
+let entries=JSON.parse(localStorage.getItem('chiikawaDiaryEntries')||'[]');
+$('note').value=localStorage.getItem('chiikawaDiaryNote')||'';
+function save(){localStorage.setItem('chiikawaDiaryEntries',JSON.stringify(entries));render()}
+function row(e,canDelete=false){return `<div class="entry"><div>🍽️ <b>${escapeHtml(e.food)}</b><small>${e.meal} · ${e.date}</small></div>${canDelete?`<button class="secondary" data-del="${e.id}" aria-label="Delete entry">✕</button>`:''}</div>`}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ const todays=entries.filter(e=>e.date===today());
+ ['Breakfast','Lunch','Snack','Dinner'].forEach(m=>{$('count-'+m).textContent=todays.filter(e=>e.meal===m).length+' entries'});
+ $('todayEntries').innerHTML=todays.length?todays.map(e=>row(e)).join(''):'Your diary is waiting for its first little memory.';
+ $('allEntries').innerHTML=entries.length?[...entries].sort((a,b)=>b.date.localeCompare(a.date)).map(e=>row(e,true)).join(''):'No entries yet.';
+ const chosen=$('pickDate').value;const day=entries.filter(e=>e.date===chosen);
+ $('dayEntries').innerHTML=day.length?day.map(e=>row(e)).join(''):'No entries recorded for this day ♡';
+}
+$('add').addEventListener('click',()=>{const food=$('food').value.trim();if(!food){$('food').focus();return}entries.push({id:Date.now(),food,meal:$('meal').value,date:$('date').value||today()});$('food').value='';save();show('home')});
+document.addEventListener('click',e=>{const id=e.target.dataset.del;if(id){entries=entries.filter(x=>String(x.id)!==id);save()}});
+$('pickDate').addEventListener('change',render);
+$('note').addEventListener('input',()=>{localStorage.setItem('chiikawaDiaryNote',$('note').value);$('savedNote').textContent='Saved on this device ♡'});
+function show(page){document.querySelectorAll('section[id]').forEach(s=>s.classList.toggle('hidden',s.id!==page));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.page===page))}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>show(b.dataset.page)));
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js');
+</script>
+</body></html>
